@@ -1,40 +1,37 @@
-#!/usr/bin/env python3
-"""Bitcoin Prediction Price Tomorrow — entry writer.
+"""Bitcoin Prediction Price Tomorrow — v2 entry.
 
-Writes a single short Bitcoin price forecast for the close of 2026-12-04
-to entry.txt in MAKEFUN_OUTPUT_DIR (default /output).
-
-Grounded in live market data from 2026-12-03: BTC opened ~$58,857, fell
-~11% intraday to a $52,033 low on the NSA/Cloudflare post-quantum
-warnings, with $1.82B of liquidations (Finnhub, CoinDesk, CoinStats).
-Call: bounce toward $54,800 off the $52k flush low; falsified by a
-close below $52,000.
+Writes the forecast text to entry.txt inside MAKEFUN_OUTPUT_DIR
+(default /output). The forecast targets the Dec 6 close (the close of
+the day after entries close on Dec 5), per the competition brief.
 """
+
 import os
 import stat
+from pathlib import Path
 
 ENTRY = (
-    "Tomorrow's close: $54,800. Bitcoin slid 11% to $52,033, wiping "
-    "$1.82B of long leverage. That flush leaves a $52k floor: forced "
-    "selling is spent, and short-covering lifts price back toward "
-    "$54,800. A close below $52,000 disproves it."
+    "Dec 6 close: $50,250. The $52,000 floor broke Dec 4 with a $50,100 low "
+    "\u2014 a second lower low after the post-quantum flush wiped $1.8B of "
+    "leverage. Broken support is resistance: rallies into $52,000 get sold; "
+    "the $50,100 shelf is the magnet. A close above $52,850 disproves it."
 )
 
 
-def main():
-    # Gate: UTF-8 text of 1-280 characters, not only white space.
-    assert 1 <= len(ENTRY) <= 280, f"entry length {len(ENTRY)} outside 1-280"
+def main() -> None:
     assert ENTRY.strip(), "entry must not be blank"
-    assert "\n" not in ENTRY, "entry must be a single line"
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(ENTRY)
-    os.chmod(path, 0o644)
-    # Readback check: what we wrote is what we intended.
-    with open(path, "r", encoding="utf-8") as f:
-        assert f.read() == ENTRY, "readback mismatch"
+    assert 1 <= len(ENTRY) <= 280, f"entry is {len(ENTRY)} chars, gate is 1-280"
+    ENTRY.encode("utf-8")  # must be valid UTF-8
+
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    target = out_dir / "entry.txt"
+    target.write_text(ENTRY, encoding="utf-8")
+    os.chmod(target, 0o644)
+    assert stat.S_IMODE(target.stat().st_mode) == 0o644
+
+    written = target.read_text(encoding="utf-8")
+    assert written == ENTRY, "written entry does not match the forecast text"
+    assert 1 <= len(written) <= 280, "written entry breaches the 1-280 gate"
 
 
 if __name__ == "__main__":

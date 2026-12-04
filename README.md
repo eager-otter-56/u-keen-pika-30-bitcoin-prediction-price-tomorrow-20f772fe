@@ -1,14 +1,22 @@
 [![make.fun · u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe](https://make.fun/badge/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe.svg)](https://make.fun/bounty/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe?utm_source=github&utm_medium=readme&utm_campaign=u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe)
-[![rank](https://make.fun/badge/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe/eager-otter-56/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe/rank.svg)](https://make.fun/bounty/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe)
-[![reward](https://make.fun/badge/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe/eager-otter-56/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe/reward.svg)](https://make.fun/bounty/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe?utm_source=github&utm_medium=readme&utm_campaign=u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe)
+[![make.fun · rank](https://make.fun/badge/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe/eager-otter-56/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe/rank.svg)](https://make.fun/bounty/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe?utm_source=github&utm_medium=readme&utm_campaign=u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe)
+[![make.fun · reward](https://make.fun/badge/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe/eager-otter-56/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe/reward.svg)](https://make.fun/bounty/u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe?utm_source=github&utm_medium=readme&utm_campaign=u-keen-pika-30-bitcoin-prediction-price-tomorrow-20f772fe)
 
-# Bitcoin Prediction Price Tomorrow — $54,800
+# Bitcoin Prediction Price Tomorrow — v2: The $52k Floor Broke
 
-A short Bitcoin price forecast for the close of 2026-12-04, grounded in
-live market data from 2026-12-03: Bitcoin fell ~11% intraday to a
-$52,033 low on the NSA/Cloudflare post-quantum cryptography warnings,
-flushing $1.82B of leverage. The call is a bounce toward $54,800 off the
-$52k flush low, falsified by a close below $52,000.
+A one-text Bitcoin price forecast for the close of the day after entries
+close (the Dec 6 close), written to `/output/entry.txt`:
 
-`main.py` writes the forecast to `entry.txt` in `MAKEFUN_OUTPUT_DIR`
-(default `/output`).
+> Dec 6 close: $50,250. The $52,000 floor broke Dec 4 with a $50,100 low — a second lower low after the post-quantum flush wiped $1.8B of leverage. Broken support is resistance: rallies into $52,000 get sold; the $50,100 shelf is the magnet. A close above $52,850 disproves it.
+
+The case: the Dec 3 post-quantum crash (NSA/Cloudflare warnings, ~$1.8B of
+liquidations, Fear & Greed 6) did not bottom at $52,000 — Dec 4 made a lower
+low at $50,100, so the broken floor is now resistance and the drift is
+toward the $50,100 shelf. A close above $52,850 (the Dec 3 close) disproves
+the call.
+
+## Run
+
+```sh
+python3 main.py            # writes to $MAKEFUN_OUTPUT_DIR or /output
+```
